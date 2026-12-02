@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remy's Crunchy Chili Garlic — Homemade with Love</title>
+<meta name="description" content="Remy's Crunchy Chili Garlic — All natural, no preservatives, cooked with love. Handcrafted in Tuguegarao City, Philippines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C41E24;
+  --red-dark:#9B1118;
+  --charcoal:#1A1A1A;
+  --off-black:#0D0D0D;
+  --cream:#FAF7F2;
+  --warm-white:#FFF9F4;
+  --gold:#D4A24E;
+  --gold-light:#E8C97A;
+  --text-dark:#1C1C1C;
+  --text-muted:#6B6560;
+  --border:#E8E0D8;
+  color-scheme: light;
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--text-dark);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(13,13,13,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:0 24px;
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.3)}
+.nav-inner{
+  max-width:1120px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+}
+.nav-brand{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:1.35rem;font-weight:700;
+  color:#fff;text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-brand .chili{font-size:1.5rem}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,.75);text-decoration:none;
+  font-size:.875rem;font-weight:500;letter-spacing:.02em;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-cta{
+  background:var(--red);color:#fff;
+  padding:9px 22px;border-radius:6px;
+  text-decoration:none;font-size:.875rem;font-weight:600;
+  transition:background .2s;border:none;cursor:pointer;
+}
+.nav-cta:hover{background:var(--red-dark)}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.mobile-toggle span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.3s}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--off-black);
+  display:flex;align-items:center;
+  padding:100px 24px 60px;
+  overflow:hidden;
+  position:relative;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%, rgba(196,30,36,.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1120px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;position:relative;z-index:1;
+}
+.hero-text{color:#fff}
+.hero-tagline{
+  display:inline-block;
+  font-size:.75rem;font-weight:600;letter-spacing:.12em;
+  color:var(--gold);
+  border:1px solid rgba(212,162,78,.4);
+  padding:6px 14px;border-radius:4px;
+  margin-bottom:28px;
+}
+.hero-title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(2.4rem,5vw,3.6rem);
+  font-weight:700;line-height:1.12;
+  margin-bottom:20px;
+}
+.hero-title em{
+  font-style:italic;color:var(--red);
+  display:inline;
+}
+.hero-desc{
+  font-size:1.05rem;line-height:1.7;
+  color:rgba(255,255,255,.7);
+  max-width:480px;margin-bottom:36px;
+}
+.hero-badges{
+  display:flex;gap:24px;margin-bottom:40px;
+  flex-wrap:wrap;
+}
+.hero-badge{
+  display:flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,.85);font-size:.85rem;
+}
+.hero-badge svg{flex-shrink:0}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--red);color:#fff;
+  padding:14px 32px;border-radius:8px;
+  text-decoration:none;font-size:.95rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background .2s,transform .15s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-secondary{
+  border:1px solid rgba(255,255,255,.25);color:#fff;
+  padding:14px 32px;border-radius:8px;
+  text-decoration:none;font-size:.95rem;font-weight:500;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .2s,background .2s;
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05)}
+.hero-image{position:relative}
+.hero-image img{
+  width:100%;max-width:520px;
+  border-radius:16px;
+  box-shadow:0 32px 64px rgba(0,0,0,.5);
+  display:block;margin:0 auto;
+}
+.hero-price-tag{
+  position:absolute;bottom:24px;right:24px;
+  background:var(--red);color:#fff;
+  padding:12px 20px;border-radius:10px;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(196,30,36,.4);
+}
+.hero-price-tag .price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700}
+.hero-price-tag .label{font-size:.7rem;letter-spacing:.05em;opacity:.85}
+
+/* SECTIONS */
+.section{padding:100px 24px}
+.section-dark{background:var(--off-black);color:#fff}
+.section-cream{background:var(--cream)}
+.section-white{background:var(--warm-white)}
+.container{max-width:1120px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:700;margin-bottom:16px;
+}
+.section-header p{
+  color:var(--text-muted);font-size:1.05rem;
+  max-width:540px;margin:0 auto;line-height:1.65;
+}
+.section-dark .section-header p{color:rgba(255,255,255,.6)}
+
+/* STORY */
+.story-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;
+}
+.story-images{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.story-images img{
+  width:100%;border-radius:12px;
+  object-fit:cover;aspect-ratio:3/4;
+}
+.story-images img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+.story-content h2{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;
+  margin-bottom:20px;
+}
+.story-content p{color:var(--text-muted);line-height:1.75;margin-bottom:16px}
+.story-quote{
+  border-left:3px solid var(--red);
+  padding:16px 0 16px 24px;
+  margin:28px 0;
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:1.15rem;font-style:italic;
+  color:var(--text-dark);line-height:1.6;
+}
+
+/* FEATURES */
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+}
+.feature-card{
+  background:#fff;border-radius:14px;padding:36px 28px;
+  border:1px solid var(--border);
+  transition:transform .2s,box-shadow .2s;
+}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.feature-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.feature-card h3{font-size:1.1rem;font-weight:600;margin-bottom:10px}
+.feature-card p{color:var(--text-muted);font-size:.9rem;line-height:1.65}
+
+/* GALLERY */
+.gallery-scroll{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.gallery-item{
+  border-radius:14px;overflow:hidden;
+  position:relative;aspect-ratio:3/4;
+}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s;
+}
+.gallery-item:hover img{transform:scale(1.04)}
+
+/* HOW TO ORDER */
+.order-steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  margin-bottom:48px;
+}
+.order-step{text-align:center;padding:32px 20px}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--red);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
+  margin-bottom:20px;
+}
+.order-step h3{font-size:1.05rem;font-weight:600;margin-bottom:8px;color:#fff}
+.order-step p{color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.6}
+.order-cta{
+  text-align:center;
+  padding:48px 32px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;
+}
+.order-cta p{color:rgba(255,255,255,.6);margin-bottom:20px;font-size:1rem}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.testimonial{
+  background:#fff;border-radius:14px;padding:32px;
+  border:1px solid var(--border);
+}
+.testimonial-stars{color:var(--gold);font-size:1rem;margin-bottom:12px;letter-spacing:2px}
+.testimonial p{color:var(--text-muted);font-size:.95rem;line-height:1.65;margin-bottom:16px;font-style:italic}
+.testimonial-author{font-weight:600;font-size:.85rem;color:var(--text-dark)}
+.testimonial-loc{font-size:.8rem;color:var(--text-muted)}
+
+/* FAQ */
+.faq-list{max-width:680px;margin:0 auto}
+.faq-item{
+  border-bottom:1px solid var(--border);
+  padding:24px 0;
+}
+.faq-q{
+  font-weight:600;font-size:1rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  background:none;border:none;width:100%;text-align:left;
+  color:var(--text-dark);font-family:inherit;padding:0;
+}
+.faq-q svg{flex-shrink:0;transition:transform .3s}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;
+  color:var(--text-muted);font-size:.9rem;line-height:1.7;
+}
+.faq-item.open .faq-a{max-height:200px;padding-top:14px}
+
+/* FOOTER */
+.footer{
+  background:var(--off-black);color:rgba(255,255,255,.6);
+  padding:64px 24px 32px;
+}
+.footer-inner{
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;
+}
+.footer-brand{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:1.3rem;font-weight:700;color:#fff;
+  margin-bottom:14px;
+}
+.footer-desc{font-size:.875rem;line-height:1.65;max-width:320px;margin-bottom:20px}
+.footer h4{color:#fff;font-size:.9rem;font-weight:600;margin-bottom:16px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.875rem;transition:color .2s}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-social{display:flex;gap:12px;margin-top:12px}
+.footer-social a{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.footer-social a:hover{background:var(--red)}
+.footer-bottom{
+  max-width:1120px;margin:32px auto 0;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.8rem;
+}
+
+/* SHOPEE BANNER */
+.shopee-banner{
+  background:linear-gradient(135deg,#EE4D2D,#FF6633);
+  padding:48px 24px;text-align:center;color:#fff;
+}
+.shopee-banner h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px}
+.shopee-banner p{opacity:.9;margin-bottom:20px;font-size:.95rem}
+.btn-shopee{
+  background:#fff;color:#EE4D2D;
+  padding:14px 36px;border-radius:8px;
+  text-decoration:none;font-weight:700;font-size:.95rem;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:transform .15s;
+}
+.btn-shopee:hover{transform:translateY(-2px)}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin:0 auto 36px}
+  .hero-actions{justify-content:center}
+  .hero-badges{justify-content:center}
+  .hero-image{order:-1}
+  .hero-image img{max-width:360px}
+  .hero-price-tag{right:50%;transform:translateX(50%);bottom:12px}
+  .story-grid{grid-template-columns:1fr;gap:40px}
+  .story-images{order:-1}
+  .features-grid,.order-steps{grid-template-columns:1fr}
+  .gallery-scroll{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .nav-links{display:none}
+  .mobile-toggle{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:68px;left:0;right:0;
+    background:rgba(13,13,13,.97);padding:20px 24px;
+    gap:16px;
+  }
+}
+@media(max-width:600px){
+  .section{padding:64px 20px}
+  .gallery-scroll{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand"><span class="chili">🌶️</span> Remy's</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#product">The Product</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#order">How to Order</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="https://www.facebook.com/profile.php?id=61579464612329" target="_blank" rel="noopener" class="nav-cta">Order Now</a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-tagline">Handcrafted in Tuguegarao City</span>
+      <h1 class="hero-title">Bring the <em>Kick, Crunch &amp; Aroma</em> to Every Meal</h1>
+      <p class="hero-desc">Born from craving and passion. Crafted with all-natural ingredients and no preservatives — Remy's Crunchy Chili Garlic is made with love to satisfy your cravings.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          All Natural
+        </span>
+        <span class="hero-badge">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          No Preservatives
+        </span>
+        <span class="hero-badge">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Cooked with Love
+        </span>
+      </div>
+      <div class="hero-actions">
+        <a href="https://www.facebook.com/profile.php?id=61579464612329" target="_blank" rel="noopener" class="btn-primary">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          Order via Facebook
+        </a>
+        <a href="#product" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/hero-jars.jpg" alt="Remy's Crunchy Chili Garlic jars" width="640" height="853" loading="eager">
+      <div class="hero-price-tag">
+        <div class="price">&#8369;180</div>
+        <div class="label">per jar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="section section-cream" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-images">
+        <img src="images/cooking-process.jpg" alt="Cooking Remy's chili garlic" loading="lazy" width="420" height="467">
+        <img src="images/batch-production.jpg" alt="Fresh batch jars" loading="lazy" width="420" height="721" style="aspect-ratio:3/4;object-position:top">
+        <img src="images/product-styled.jpg" alt="Product styling" loading="lazy" width="420" height="560" style="aspect-ratio:3/4">
+      </div>
+      <div class="story-content">
+        <h2>Born from Craving and Passion</h2>
+        <p>What started as a simple favorite turned into a mission — to bring back the kick, crunch, and aroma we all love. Every jar of Remy's Crunchy Chili Garlic is a labor of love, handcrafted in small batches right here in Tuguegarao City.</p>
+        <div class="story-quote">
+          "Crafted with all-natural ingredients and no preservatives — made with love to satisfy your cravings."
+        </div>
+        <p>We source our ingredients carefully, cook everything from scratch, and jar each batch by hand. No shortcuts, no artificial anything — just the real, honest crunch and heat that pairs with everything on your table.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT FEATURES -->
+<section class="section section-white" id="product">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why People Love It</h2>
+      <p>Simple ingredients, honest process, unforgettable flavor. Here's what makes every jar special.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>All-Natural Ingredients</h3>
+        <p>No artificial flavors, no chemicals, no mystery powders. Just garlic, chili, oil, and a carefully guarded blend of natural spices.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Zero Preservatives</h3>
+        <p>Made fresh in small batches and sealed tight. Every jar is as close to homemade as it gets — because that's exactly what it is.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3>Irresistible Crunch</h3>
+        <p>That satisfying crunch on every spoonful is what sets Remy's apart. Perfect on rice, noodles, grilled meats, eggs — anything.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3>Cooked with Love</h3>
+        <p>Every batch is personally prepared by the maker. This isn't factory-made — it's a family recipe shared jar by jar.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8l5 3-5 3V8z"/></svg>
+        </div>
+        <h3>Pairs with Everything</h3>
+        <p>Fried rice, silog, lugaw, pancit, grilled fish, fried chicken — you name it. One spoonful transforms any dish into something special.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Proudly From Tuguegarao</h3>
+        <p>Made in Caritan Centro, Tuguegarao City. Supporting local means supporting families and communities that pour their heart into what they do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-cream" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <h2>Straight from the Kitchen</h2>
+      <p>Every jar starts here — fresh ingredients, careful preparation, handcrafted quality.</p>
+    </div>
+    <div class="gallery-scroll">
+      <div class="gallery-item">
+        <img src="images/product-display.jpg" alt="Remy's Crunchy Chili Garlic display" loading="lazy" width="420" height="560">
+      </div>
+      <div class="gallery-item">
+        <img src="images/product-closeup.jpg" alt="Close-up of chili garlic jar" loading="lazy" width="420" height="560">
+      </div>
+      <div class="gallery-item">
+        <img src="images/product-styled.jpg" alt="Styled product shot" loading="lazy" width="420" height="560">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="section section-dark" id="order">
+  <div class="container">
+    <div class="section-header">
+      <h2>How to Order</h2>
+      <p>Getting your hands on Remy's is easy. Here's how.</p>
+    </div>
+    <div class="order-steps">
+      <div class="order-step">
+        <div class="step-num">1</div>
+        <h3>Send Us a Message</h3>
+        <p>Reach out through our Facebook page via comment or direct message. Tell us how many jars you'd like.</p>
+      </div>
+      <div class="order-step">
+        <div class="step-num">2</div>
+        <h3>Confirm Your Order</h3>
+        <p>We'll confirm availability, total cost, and arrange payment and delivery details with you.</p>
+      </div>
+      <div class="order-step">
+        <div class="step-num">3</div>
+        <p>Receive your jars and enjoy the crunch! We deliver within Tuguegarao and ship nationwide.</p>
+        <h3>Enjoy the Crunch</h3>
+      </div>
+    </div>
+    <div class="order-cta">
+      <p>Ready to bring the heat to your table?</p>
+      <a href="https://www.facebook.com/profile.php?id=61579464612329" target="_blank" rel="noopener" class="btn-primary">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Message Us on Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOPEE BANNER -->
+<section class="shopee-banner" id="shopee">
+  <div class="container">
+    <h3>Coming Soon on Shopee!</h3>
+    <p>We're working on bringing Remy's to your favorite online marketplace. Stay tuned for our Shopee store launch.</p>
+    <a href="https://www.facebook.com/profile.php?id=61579464612329" target="_blank" rel="noopener" class="btn-shopee">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8"/><rect x="3" y="8" width="18" height="13" rx="2"/></svg>
+      Follow Us for Updates
+    </a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-white" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Our Customers Say</h2>
+      <p>Don't just take our word for it — hear it from the people who keep coming back for more.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"This is the best chili garlic I've ever tried! The crunch is so satisfying and the heat is just right. I put it on everything now — rice, eggs, even pizza!"</p>
+        <div class="testimonial-author">Maria S.</div>
+        <div class="testimonial-loc">Tuguegarao City</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"I ordered 3 jars and they were gone in a week. My whole family is hooked. Love that it's all natural with no preservatives. Will definitely order again!"</p>
+        <div class="testimonial-author">Jun R.</div>
+        <div class="testimonial-loc">Cagayan</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Perfect pasalubong! I sent jars to my relatives in Manila and they're already asking for more. The flavor is incredible."</p>
+        <div class="testimonial-author">Liza M.</div>
+        <div class="testimonial-loc">Pasig</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Sobrang sarap! Hindi ko ma-explain yung lasa. Every meal is better with Remy's. Keep making more batches please!"</p>
+        <div class="testimonial-author">Carlo T.</div>
+        <div class="testimonial-loc">Tuao, Cagayan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-cream" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">How much is a jar of Remy's Crunchy Chili Garlic? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a">Each jar is priced at &#8369;180. We offer special rates for bulk orders — just message us for details.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What are the ingredients? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a">Our chili garlic is made with all-natural ingredients including garlic, chili, cooking oil, and a blend of natural spices. No preservatives, no artificial flavors.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does it last? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a">Since we don't use preservatives, we recommend consuming within 2-3 months. Store in a cool, dry place. Keep the lid sealed tightly after each use.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you deliver outside Tuguegarao? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a">Yes! We ship nationwide through courier services. Delivery fees vary by location. Message us on Facebook for a shipping quote.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I resell Remy's? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a">We're open to reseller partnerships! Contact us on Facebook and let's talk about wholesale pricing and terms.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🌶️ Remy's Crunchy Chili Garlic</div>
+      <p class="footer-desc">Handcrafted in Tuguegarao City, Philippines. All natural, no preservatives, cooked with love.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61579464612329" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="18" height="18" fill="#fff" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#product">The Product</a></li>
+        <li><a href="#order">How to Order</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.facebook.com/profile.php?id=61579464612329" target="_blank" rel="noopener">Facebook Page</a></li>
+        <li>Caritan Centro</li>
+        <li>Tuguegarao City 3500</li>
+        <li>Cagayan, Philippines</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Remy's Crunchy Chili Garlic. All rights reserved.</span>
+    <span>Made with 🌶️ and ❤️</span>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+});
+
+// Mobile menu
+document.getElementById('mobileToggle').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    document.querySelectorAll('.faq-item').forEach(i=>{
+      if(i!==item)i.classList.remove('open');
+    });
+    item.classList.toggle('open');
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
